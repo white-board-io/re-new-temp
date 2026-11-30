@@ -51,7 +51,7 @@ type RevealProps = React.HTMLAttributes<HTMLElement> & {
   /** Lead-in before this element (or its first child) starts, in ms. */
   delay?: number;
   /** Element to render. Sections and lists keep their own semantics. */
-  as?: "div" | "section" | "header" | "article" | "ul" | "ol" | "dl" | "figure";
+  as?: "div" | "section" | "header" | "article" | "ul" | "ol" | "li" | "dl" | "figure";
 };
 
 export function Reveal({

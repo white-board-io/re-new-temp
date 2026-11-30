@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { ContactModalTrigger } from "@/components/contact-modal";
 import { Reveal } from "@/components/reveal";
 
-const videos = [
+export const videos = [
   {
     src: "/videos/channel-partners/partners-in-success-p3.webm",
     poster: "/images/channel-partners/CP-1.webp",
@@ -27,7 +27,7 @@ const videos = [
   },
 ];
 
-type ChannelPartnerVideo = (typeof videos)[number];
+export type ChannelPartnerVideo = (typeof videos)[number];
 
 type VideoCardProps = {
   video: ChannelPartnerVideo;
@@ -60,7 +60,7 @@ function VideoCard({ video, onOpen }: VideoCardProps) {
   );
 }
 
-function VideoModal({
+export function VideoModal({
   video,
   onClose,
 }: {

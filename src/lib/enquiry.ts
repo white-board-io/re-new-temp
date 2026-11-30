@@ -16,6 +16,10 @@ export const REQUIREMENT_TYPES = [
   "Other",
 ];
 
+/** The Channel Partners page form asks which partner role the enquirer wants
+    instead of a requirement type, and sends the role as the requirement. */
+export const CHANNEL_PARTNER_ROLES = ["Distributor", "System Integrator"];
+
 /* The team's public contact details, as shown beside both forms. They appear in
    the confirmation mail too, so the customer has a way to reach a human without
    waiting for a reply. */
@@ -27,6 +31,7 @@ export const ENQUIRY_SOURCES = {
   "homepage-form": "Homepage contact form",
   "enquire-modal": "Enquire Now modal",
   "channel-partner-modal": "Become a Channel Partner modal",
+  "channel-partner-page": "Channel Partners page form",
 } as const;
 
 export type EnquirySource = keyof typeof ENQUIRY_SOURCES;
@@ -121,9 +126,12 @@ export function parseEnquiry(input: unknown): {
     errors.email = "That email address looks incorrect.";
   }
 
+  const allowedRequirements =
+    source === "channel-partner-page" ? CHANNEL_PARTNER_ROLES : REQUIREMENT_TYPES;
+
   if (!requirement) {
     errors.requirement = "Please pick a requirement type.";
-  } else if (!REQUIREMENT_TYPES.includes(requirement)) {
+  } else if (!allowedRequirements.includes(requirement)) {
     errors.requirement = "Please pick one of the listed requirement types.";
   }
 

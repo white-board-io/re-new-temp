@@ -31,7 +31,7 @@ const navItems: NavItem[] = [
       { label: "Visakhapatnam, Andhra Pradesh", href: "/manufacturing#vizag" },
     ],
   },
-  { label: "Channel Partners", href: "#channel-partners" },
+  { label: "Channel Partners", href: "/channel-partners" },
 ];
 
 const utilityItems = [
@@ -164,7 +164,7 @@ export function Header({
               {navItems.map((item) => (
                 <li key={item.href} className="group relative flex h-full items-center">
                   <a
-                    href={`${sectionPrefix}${item.href}`}
+                    href={getUtilityHref(item.href, sectionPrefix)}
                     className="inline-flex h-full items-center gap-1 text-[min(20px,1.041667vw)] font-normal leading-[min(32px,1.666667vw)] text-black transition-colors hover:text-primary-700"
                   >
                     {item.label}
@@ -232,7 +232,7 @@ export function Header({
                   {item.children ? (
                     <div className="flex items-center justify-between gap-3">
                       <a
-                        href={`${sectionPrefix}${item.href}`}
+                        href={getUtilityHref(item.href, sectionPrefix)}
                         className="text-lg text-black"
                       >
                         {item.label}
@@ -260,7 +260,7 @@ export function Header({
                     </div>
                   ) : (
                     <a
-                      href={`${sectionPrefix}${item.href}`}
+                      href={getUtilityHref(item.href, sectionPrefix)}
                       className="inline-flex items-center gap-1 text-lg text-black"
                     >
                       {item.label}

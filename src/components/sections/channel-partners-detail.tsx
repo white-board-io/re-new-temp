@@ -40,7 +40,7 @@ import {
   type ChannelPartnerVideo,
 } from "@/components/sections/channel-partners";
 import { Ticker } from "@/components/sections/ticker";
-import { CHANNEL_PARTNER_ROLES } from "@/lib/enquiry";
+import { REQUIREMENT_TYPES } from "@/lib/enquiry";
 import { useEnquiryForm } from "@/lib/use-enquiry-form";
 
 const HERO_IMAGE = "/images/partner-video-factory.webp";
@@ -225,7 +225,7 @@ function HeroField({
 
 function PartnerHero() {
   const { status, message, fieldErrors, submit } = useEnquiryForm("channel-partner-page");
-  const [role, setRole] = useState("");
+  const [requirement, setRequirement] = useState("");
 
   return (
     <section
@@ -255,7 +255,7 @@ function PartnerHero() {
           <form
             onSubmit={async (event) => {
               await submit(event);
-              setRole("");
+              setRequirement("");
             }}
             aria-label="Become a channel partner"
             className="relative flex flex-col gap-4 xl:gap-[26px]"
@@ -267,30 +267,30 @@ function PartnerHero() {
             <HeroField name="state" label="State" error={fieldErrors.state} />
             <div className="relative">
               <CustomDropdown
-                id="partner-role"
+                id="partner-requirement"
                 name="requirement"
-                value={role}
-                onChange={setRole}
-                options={CHANNEL_PARTNER_ROLES}
-                placeholder="I want to become"
+                value={requirement}
+                onChange={setRequirement}
+                options={REQUIREMENT_TYPES}
+                placeholder="Requirement type"
                 required
-                ariaLabel="I want to become"
+                ariaLabel="Requirement type"
                 buttonClassName="relative w-full rounded-md bg-[linear-gradient(to_left,#ededed_56px,#fff_56px)] px-6 py-4 pr-20 text-left text-lg text-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-400 xl:bg-[linear-gradient(to_left,#ededed_73px,#fff_73px)] xl:px-9 xl:py-[13px] xl:pr-24 xl:text-2xl xl:leading-10"
                 iconClassName="right-4! size-6! text-neutral-900 xl:right-[22px]! xl:size-[30px]!"
                 menuClassName="xl:text-xl"
                 optionClassName="xl:text-lg"
               />
-              {!role && (
+              {!requirement && (
                 <label
-                  htmlFor="partner-role"
+                  htmlFor="partner-requirement"
                   className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-lg text-[#969696] xl:left-9 xl:text-2xl"
                 >
-                  I want to become<span className="text-[#f01717]">*</span>
+                  Requirement type<span className="text-[#f01717]">*</span>
                 </label>
               )}
               {fieldErrors.requirement && (
                 <p className="mt-2 text-sm text-red-200">
-                  Please choose Distributor or System Integrator.
+                  Please pick one of the listed requirement types.
                 </p>
               )}
             </div>

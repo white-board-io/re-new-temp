@@ -35,8 +35,12 @@ export function useEnquiryForm(source: EnquirySource) {
     setFieldErrors({});
   }, []);
 
+  // Reports whether the submission actually went through, so a caller that
+  // holds extra controlled state (a dropdown the browser can't reset for us)
+  // knows whether it is safe to clear it — clearing it after a failed
+  // submission would make the visitor pick it again just to retry.
   const submit = useCallback(
-    async (event: FormEvent<HTMLFormElement>) => {
+    async (event: FormEvent<HTMLFormElement>): Promise<boolean> => {
       event.preventDefault();
       const form = event.currentTarget;
 
@@ -50,7 +54,7 @@ export function useEnquiryForm(source: EnquirySource) {
         // against the field, so neither line repeats the other.
         setMessage("Please check the highlighted fields.");
         setFieldErrors({ requirement: "Please pick a requirement type." });
-        return;
+        return false;
       }
 
       setStatus("sending");
@@ -80,11 +84,12 @@ export function useEnquiryForm(source: EnquirySource) {
           setMessage(
             result.message ?? "We could not send your enquiry. Please try again.",
           );
-          return;
+          return false;
         }
 
         form.reset();
         setStatus("sent");
+        return true;
       } catch {
         // Offline, DNS failure, or the endpoint is down — all the enquirer can
         // usefully do is retry or use the phone number beside the form.
@@ -92,6 +97,7 @@ export function useEnquiryForm(source: EnquirySource) {
         setMessage(
           "We could not reach our server. Please check your connection and try again.",
         );
+        return false;
       }
     },
     [source],

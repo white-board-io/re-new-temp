@@ -95,8 +95,19 @@ function useScrollPager() {
     const update = () => {
       // A collapsed track (display: none, mid-resize) measures 0 wide.
       if (!track.clientWidth) return;
-      setPageCount(Math.max(1, Math.ceil(track.scrollWidth / track.clientWidth - 0.01)));
-      setPage(Math.round(track.scrollLeft / track.clientWidth));
+      // The reachable scroll range, clamped by the browser the same way
+      // scrollToPage below clamps its target — page count, current page and
+      // navigation all key off these same stops, so a partially visible
+      // final page still counts as reached.
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 0) {
+        setPageCount(1);
+        setPage(0);
+        return;
+      }
+      const count = Math.max(1, Math.ceil(maxScroll / track.clientWidth) + 1);
+      setPageCount(count);
+      setPage(Math.round((track.scrollLeft / maxScroll) * (count - 1)));
     };
     update();
     track.addEventListener("scroll", update, { passive: true });
@@ -111,7 +122,8 @@ function useScrollPager() {
   const scrollToPage = (target: number) => {
     const track = getTrack();
     if (!track) return;
-    track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    track.scrollTo({ left: Math.min(target * track.clientWidth, maxScroll), behavior: "smooth" });
   };
 
   return { trackWrapRef, page, pageCount, scrollToPage };
@@ -161,21 +173,34 @@ function PagerDots({
   onSelect,
   label,
   itemLabel,
+  variant = "group",
+  controls,
 }: {
   count: number;
   active: number;
   onSelect: (index: number) => void;
   label: string;
   itemLabel: (index: number) => string;
+  /** "tabs" switches the content it pages, so it takes tablist/tab roles
+      (paired with `controls`, the tabpanel's id). "group" (the default) just
+      pages a scrolling track — a plain labelled group of buttons, the active
+      one marked with aria-current rather than a selection the dots don't
+      actually control. */
+  variant?: "tabs" | "group";
+  controls?: string;
 }) {
+  const isTabs = variant === "tabs";
+
   return (
-    <div className="flex gap-8" role="tablist" aria-label={label}>
+    <div className="flex gap-8" role={isTabs ? "tablist" : "group"} aria-label={label}>
       {Array.from({ length: count }, (_, i) => (
         <button
           key={i}
           type="button"
-          role="tab"
-          aria-selected={active === i}
+          role={isTabs ? "tab" : undefined}
+          aria-selected={isTabs ? active === i : undefined}
+          aria-current={!isTabs && active === i ? "true" : undefined}
+          aria-controls={isTabs ? controls : undefined}
           aria-label={itemLabel(i)}
           onClick={() => onSelect(i)}
           className="flex size-5 items-center justify-center rounded-full bg-[#ebebeb] transition hover:bg-neutral-300"
@@ -254,8 +279,8 @@ function PartnerHero() {
         <Reveal delay={120} className="xl:pt-[113px]">
           <form
             onSubmit={async (event) => {
-              await submit(event);
-              setRequirement("");
+              const ok = await submit(event);
+              if (ok) setRequirement("");
             }}
             aria-label="Become a channel partner"
             className="relative flex flex-col gap-4 xl:gap-[26px]"
@@ -684,6 +709,7 @@ const regions = [
 function NetworkSection() {
   const [active, setActive] = useState(2);
   const count = regions.length;
+  const activeTabId = `region-tab-${regions[active].name}`;
   // The active region always sits in the middle slot; neighbours fan out
   // either side and fade with distance, wrapping around the list.
   const slots = [-2, -1, 0, 1, 2].map((offset) => ({
@@ -691,14 +717,45 @@ function NetworkSection() {
     index: (active + offset + count) % count,
   }));
 
+  // Roving tabindex: only the active tab sits in the page's Tab order, and
+  // Left/Right move both focus and selection between regions, as the APG
+  // tabs pattern expects. A click still jumps straight to the region clicked.
+  // Reveal isn't a forwardRef component, so the active tab is found by id
+  // rather than through a container ref.
+  const focusActiveTabRef = useRef(false);
+
+  useEffect(() => {
+    if (!focusActiveTabRef.current) return;
+    focusActiveTabRef.current = false;
+    document.getElementById(activeTabId)?.focus();
+  }, [activeTabId]);
+
+  const selectRegion = (index: number, { moveFocus = false } = {}) => {
+    setActive(index);
+    if (moveFocus) focusActiveTabRef.current = true;
+  };
+
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      selectRegion((active + 1) % count, { moveFocus: true });
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      selectRegion((active - 1 + count) % count, { moveFocus: true });
+    }
+  };
+
   const regionButton = (offset: number, index: number) => (
     <button
       key={regions[index].name}
+      id={`region-tab-${regions[index].name}`}
       type="button"
       role="tab"
       aria-selected={offset === 0}
       aria-controls="region-states"
-      onClick={() => setActive(index)}
+      tabIndex={offset === 0 ? 0 : -1}
+      onClick={() => selectRegion(index)}
+      onKeyDown={handleTabKeyDown}
       className={`relative whitespace-nowrap text-lg leading-8 transition md:text-[28px] ${
         offset === 0
           ? `${inter} font-bold text-primary-700`
@@ -737,6 +794,7 @@ function NetworkSection() {
         <div
           id="region-states"
           role="tabpanel"
+          aria-labelledby={activeTabId}
           aria-live="polite"
           className="mx-auto flex min-h-[180px] max-w-[1356px] flex-wrap items-center justify-center px-4 py-10 sm:px-6 xl:min-h-[240px] xl:px-0 xl:py-[63px]"
         >
@@ -785,9 +843,11 @@ function NetworkSection() {
         </Reveal>
         <Reveal delay={300} className="mt-10 flex justify-center xl:mt-[68px]">
           <PagerDots
+            variant="tabs"
+            controls="region-states"
             count={count}
             active={active}
-            onSelect={setActive}
+            onSelect={selectRegion}
             label="Region pages"
             itemLabel={(i) => `Show ${regions[i].name}`}
           />

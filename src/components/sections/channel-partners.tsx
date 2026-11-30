@@ -29,6 +29,9 @@ export const videos = [
 
 export type ChannelPartnerVideo = (typeof videos)[number];
 
+const FOCUSABLE =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), video[controls], [tabindex]:not([tabindex="-1"])';
+
 type VideoCardProps = {
   video: ChannelPartnerVideo;
   onOpen: (video: ChannelPartnerVideo) => void;
@@ -67,11 +70,42 @@ export function VideoModal({
   video: ChannelPartnerVideo | null;
   onClose: () => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!video) return;
 
+    // The element the dialog opened from — Tab/Shift+Tab trap focus inside
+    // the dialog while it's open, and it comes back here when the dialog closes.
+    openerRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const panel = panelRef.current;
+      if (!panel) return;
+
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -81,6 +115,7 @@ export function VideoModal({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      openerRef.current?.focus();
     };
   }, [onClose, video]);
 
@@ -96,8 +131,12 @@ export function VideoModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-6xl overflow-hidden rounded-md bg-primary-950 shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
+      <div
+        ref={panelRef}
+        className="relative w-full max-w-6xl overflow-hidden rounded-md bg-primary-950 shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+      >
         <button
+          ref={closeButtonRef}
           type="button"
           aria-label="Close video"
           onClick={onClose}

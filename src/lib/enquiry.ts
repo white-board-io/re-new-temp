@@ -126,8 +126,8 @@ export function parseEnquiry(input: unknown): {
     errors.email = "That email address looks incorrect.";
   }
 
-  const isPartnerSource = source === "channel-partner-modal" || source === "channel-partner-page";
-  const validRequirementOptions = isPartnerSource ? PARTNER_TYPES : REQUIREMENT_TYPES;
+  const validRequirementOptions =
+    source === "channel-partner-modal" ? PARTNER_TYPES : REQUIREMENT_TYPES;
 
   if (!requirement) {
     errors.requirement = "Please pick a requirement type.";

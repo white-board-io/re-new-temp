@@ -47,7 +47,7 @@ import {
   type ChannelPartnerVideo,
 } from "@/components/sections/channel-partners";
 import { Ticker } from "@/components/sections/ticker";
-import { PARTNER_TYPES } from "@/lib/enquiry";
+import { REQUIREMENT_TYPES } from "@/lib/enquiry";
 import { useEnquiryForm } from "@/lib/use-enquiry-form";
 
 const HERO_VIDEO = "/videos/channel-partners/ReNew-CP-B.mp4";
@@ -317,10 +317,10 @@ function PartnerHero() {
                 name="requirement"
                 value={requirement}
                 onChange={setRequirement}
-                options={PARTNER_TYPES}
-                placeholder="I want to become"
+                options={REQUIREMENT_TYPES}
+                placeholder="Requirement type"
                 required
-                ariaLabel="I want to become"
+                ariaLabel="Requirement type"
                 buttonClassName="relative w-full rounded-md bg-[linear-gradient(to_left,#ededed_56px,#fff_56px)] px-6 py-4 pr-20 text-left text-lg text-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-400 xl:bg-[linear-gradient(to_left,#ededed_73px,#fff_73px)] xl:px-9 xl:py-[13px] xl:pr-24 xl:text-2xl xl:leading-10"
                 iconClassName="right-4! size-6! text-neutral-900 xl:right-[22px]! xl:size-[30px]!"
                 menuClassName="xl:text-xl"
@@ -331,7 +331,7 @@ function PartnerHero() {
                   htmlFor="partner-requirement"
                   className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-lg text-[#969696] xl:left-9 xl:text-2xl"
                 >
-                  I want to become<span className="text-[#f01717]">*</span>
+                  Requirement type<span className="text-[#f01717]">*</span>
                 </label>
               )}
               {fieldErrors.requirement && (
@@ -747,7 +747,9 @@ function NetworkSection() {
   // the row turned. Read back after the re-render to animate labels into place.
   const switchRef = useRef<{ rects: Map<string, DOMRect>; direction: 1 | -1 } | null>(null);
   const count = regions.length;
-  const activeTabId = `region-tab-${regions[active].name}`;
+  // Not the region name: "East & Northeast" has a space and an "&", and
+  // aria-labelledby splits its value on whitespace into separate id refs.
+  const activeTabId = `region-tab-${active}`;
   // The active region always sits in the middle slot; neighbours fan out
   // either side and fade with distance, wrapping around the list.
   const slots = [-2, -1, 0, 1, 2].map((offset) => ({
@@ -836,9 +838,10 @@ function NetworkSection() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.3,
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.3),
+      { threshold: 0.3 },
+    );
     observer.observe(section);
     return () => observer.disconnect();
   }, []);
@@ -865,7 +868,7 @@ function NetworkSection() {
   const regionButton = (offset: number, index: number) => (
     <button
       key={regions[index].name}
-      id={`region-tab-${regions[index].name}`}
+      id={`region-tab-${index}`}
       data-region={regions[index].name}
       type="button"
       role="tab"

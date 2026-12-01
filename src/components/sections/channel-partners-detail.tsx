@@ -779,8 +779,8 @@ const regions = [
   {
     name: "East & Northeast",
     rows: [
-      ["West Bengal", "Odisha", "Bihar", "Jharkhand"],
-      ["Assam", "Meghalaya", "Tripura", "Sikkim"],
+      ["West Bengal", "Odisha", "Bihar", "Jharkhand", "Assam"],
+      ["Meghalaya", "Tripura", "Sikkim"],
     ],
   },
   { name: "Central", rows: [["Madhya Pradesh", "Chhattisgarh"]] },

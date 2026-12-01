@@ -17,8 +17,10 @@ export const REQUIREMENT_TYPES = [
 ];
 
 /** The "I want to become" options offered by the channel-partner modal and
-    the channel-partner page form. */
+    the channel-partner page form. Both channel-partner forms use this list
+    instead of REQUIREMENT_TYPES on purpose, at the product owner's request. */
 export const PARTNER_TYPES = ["Distributor", "System Integrator"];
+const PARTNER_SOURCES = ["channel-partner-modal", "channel-partner-page"];
 
 /* The team's public contact details, as shown beside both forms. They appear in
    the confirmation mail too, so the customer has a way to reach a human without
@@ -126,8 +128,9 @@ export function parseEnquiry(input: unknown): {
     errors.email = "That email address looks incorrect.";
   }
 
-  const validRequirementOptions =
-    source === "channel-partner-modal" ? PARTNER_TYPES : REQUIREMENT_TYPES;
+  const validRequirementOptions = PARTNER_SOURCES.includes(source)
+    ? PARTNER_TYPES
+    : REQUIREMENT_TYPES;
 
   if (!requirement) {
     errors.requirement = "Please pick a requirement type.";

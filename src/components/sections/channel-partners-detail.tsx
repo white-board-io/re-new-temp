@@ -47,7 +47,7 @@ import {
   type ChannelPartnerVideo,
 } from "@/components/sections/channel-partners";
 import { Ticker } from "@/components/sections/ticker";
-import { REQUIREMENT_TYPES } from "@/lib/enquiry";
+import { PARTNER_TYPES } from "@/lib/enquiry";
 import { useEnquiryForm } from "@/lib/use-enquiry-form";
 
 const HERO_VIDEO = "/videos/channel-partners/ReNew-CP-B.mp4";
@@ -364,15 +364,17 @@ function PartnerHero() {
             <HeroField name="phone" label="Phone" type="tel" error={fieldErrors.phone} />
             <HeroField name="state" label="State" error={fieldErrors.state} />
             <div className="relative">
+              {/* Distributor / System Integrator, not the general requirement
+                  list: intentional, matching the Become a Channel Partner modal. */}
               <CustomDropdown
                 id="partner-requirement"
                 name="requirement"
                 value={requirement}
                 onChange={setRequirement}
-                options={REQUIREMENT_TYPES}
-                placeholder="Requirement type"
+                options={PARTNER_TYPES}
+                placeholder="I want to become"
                 required
-                ariaLabel="Requirement type"
+                ariaLabel="I want to become"
                 buttonClassName="relative w-full rounded-md bg-[linear-gradient(to_left,#ededed_56px,#fff_56px)] px-6 py-4 pr-20 text-left text-lg text-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-400 xl:bg-[linear-gradient(to_left,#ededed_73px,#fff_73px)] xl:px-9 xl:py-[13px] xl:pr-24 xl:text-2xl xl:leading-10"
                 iconClassName="right-4! size-6! text-neutral-900 xl:right-[22px]! xl:size-[30px]!"
                 menuClassName="xl:text-xl"
@@ -383,12 +385,12 @@ function PartnerHero() {
                   htmlFor="partner-requirement"
                   className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-lg text-[#969696] xl:left-9 xl:text-2xl"
                 >
-                  Requirement type<span className="text-[#f01717]">*</span>
+                  I want to become<span className="text-[#f01717]">*</span>
                 </label>
               )}
               {fieldErrors.requirement && (
                 <p className="mt-2 text-sm text-red-200">
-                  Please pick one of the listed requirement types.
+                  Please choose Distributor or System Integrator.
                 </p>
               )}
             </div>

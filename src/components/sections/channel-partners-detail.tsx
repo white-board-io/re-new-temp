@@ -99,11 +99,11 @@ function SectionHeading({
 // rather than offsetLeft, which is relative to the nearest *positioned*
 // ancestor (here, a static track bubbles that up to <body>) and so reads
 // every child's position wrong by a constant, page-layout-dependent offset.
-// A child whose start sits beyond the scrollable range can never be fully
-// start-aligned, so it's dropped rather than synthesising an unreachable
-// final stop at the raw scrollWidth − clientWidth — that phantom stop is
-// what let a step land short of the true end while still reading as "last
-// page", disabling Next while a sliver of the final card was still hidden.
+// Once no further child starts within range, the remaining stretch — even a
+// final card that can't fully left-align — is still physically scrollable
+// right up to scrollWidth − clientWidth, and the browser does rest there
+// (verified: a direct scrollTo of that exact position holds, snap-mandatory
+// notwithstanding), so that's the last stop rather than stopping early.
 function getSnapStops(track: Element): number[] {
   const maxScroll = track.scrollWidth - track.clientWidth;
   if (maxScroll <= 0) return [0];
@@ -116,13 +116,13 @@ function getSnapStops(track: Element): number[] {
 
   const stops = [0];
   let current = 0;
-  for (;;) {
+  while (current < maxScroll) {
     const aim = current + track.clientWidth;
     const ahead = childLefts.filter((left) => left > current);
-    if (!ahead.length) break;
-    current = ahead.reduce((closest, left) =>
-      Math.abs(left - aim) < Math.abs(closest - aim) ? left : closest,
-    );
+    const nearest = ahead.length
+      ? ahead.reduce((closest, left) => (Math.abs(left - aim) < Math.abs(closest - aim) ? left : closest))
+      : maxScroll;
+    current = Math.min(Math.max(nearest, current + 1), maxScroll);
     stops.push(current);
   }
   return stops;

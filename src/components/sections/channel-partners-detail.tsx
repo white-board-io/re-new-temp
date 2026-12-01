@@ -90,6 +90,44 @@ function SectionHeading({
   );
 }
 
+// The scroll-snap stop each Next reaches, one viewport-ish step at a time:
+// from `current`, aim for one clientWidth further, but land on whichever
+// child's own start edge is actually closest to that aim — that's what
+// scroll-snap itself settles on, so page count, the current page and
+// navigation all agree even when the children aren't evenly sized multiples
+// of the track's width. Position is measured via getBoundingClientRect
+// rather than offsetLeft, which is relative to the nearest *positioned*
+// ancestor (here, a static track bubbles that up to <body>) and so reads
+// every child's position wrong by a constant, page-layout-dependent offset.
+// A child whose start sits beyond the scrollable range can never be fully
+// start-aligned, so it's dropped rather than synthesising an unreachable
+// final stop at the raw scrollWidth − clientWidth — that phantom stop is
+// what let a step land short of the true end while still reading as "last
+// page", disabling Next while a sliver of the final card was still hidden.
+function getSnapStops(track: Element): number[] {
+  const maxScroll = track.scrollWidth - track.clientWidth;
+  if (maxScroll <= 0) return [0];
+
+  const trackLeft = track.getBoundingClientRect().left;
+  const childLefts = Array.from(track.children, (child) => {
+    const left = (child as HTMLElement).getBoundingClientRect().left - trackLeft + track.scrollLeft;
+    return Math.round(left);
+  }).filter((left) => left > 0 && left <= maxScroll);
+
+  const stops = [0];
+  let current = 0;
+  for (;;) {
+    const aim = current + track.clientWidth;
+    const ahead = childLefts.filter((left) => left > current);
+    if (!ahead.length) break;
+    current = ahead.reduce((closest, left) =>
+      Math.abs(left - aim) < Math.abs(closest - aim) ? left : closest,
+    );
+    stops.push(current);
+  }
+  return stops;
+}
+
 /* The track is a staggered Reveal, which keeps its own ref, so the pager takes
    a ref on a wrapper and drives the wrapper's first child. */
 function useScrollPager() {
@@ -105,19 +143,18 @@ function useScrollPager() {
     const update = () => {
       // A collapsed track (display: none, mid-resize) measures 0 wide.
       if (!track.clientWidth) return;
-      // The reachable scroll range, clamped by the browser the same way
-      // scrollToPage below clamps its target — page count, current page and
-      // navigation all key off these same stops, so a partially visible
-      // final page still counts as reached.
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll <= 0) {
-        setPageCount(1);
-        setPage(0);
-        return;
-      }
-      const count = Math.max(1, Math.ceil(maxScroll / track.clientWidth) + 1);
-      setPageCount(count);
-      setPage(Math.round((track.scrollLeft / maxScroll) * (count - 1)));
+      const stops = getSnapStops(track);
+      setPageCount(stops.length);
+      let nearest = 0;
+      let nearestDist = Infinity;
+      stops.forEach((stop, i) => {
+        const dist = Math.abs(stop - track.scrollLeft);
+        if (dist < nearestDist) {
+          nearestDist = dist;
+          nearest = i;
+        }
+      });
+      setPage(nearest);
     };
     update();
     track.addEventListener("scroll", update, { passive: true });
@@ -132,8 +169,9 @@ function useScrollPager() {
   const scrollToPage = (target: number) => {
     const track = getTrack();
     if (!track) return;
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    track.scrollTo({ left: Math.min(target * track.clientWidth, maxScroll), behavior: "smooth" });
+    const stops = getSnapStops(track);
+    const left = stops[Math.max(0, Math.min(target, stops.length - 1))] ?? 0;
+    track.scrollTo({ left, behavior: "smooth" });
   };
 
   return { trackWrapRef, page, pageCount, scrollToPage };
@@ -201,6 +239,18 @@ function PagerDots({
 }) {
   const isTabs = variant === "tabs";
 
+  // Roving tabindex + arrow keys for the tab variant, same APG pattern as
+  // the region tabs above. Dots carry no stable id, so the newly active one
+  // is found by its position in this list rather than through a ref/effect.
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, i: number) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const next = event.key === "ArrowRight" ? (i + 1) % count : (i - 1 + count) % count;
+    onSelect(next);
+    const dots = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button");
+    dots?.[next]?.focus();
+  };
+
   return (
     <div className="flex gap-8" role={isTabs ? "tablist" : "group"} aria-label={label}>
       {Array.from({ length: count }, (_, i) => (
@@ -212,7 +262,9 @@ function PagerDots({
           aria-current={!isTabs && active === i ? "true" : undefined}
           aria-controls={isTabs ? controls : undefined}
           aria-label={itemLabel(i)}
+          tabIndex={isTabs ? (active === i ? 0 : -1) : undefined}
           onClick={() => onSelect(i)}
+          onKeyDown={isTabs ? (event) => handleKeyDown(event, i) : undefined}
           className="flex size-5 items-center justify-center rounded-full bg-neutral-300 transition hover:bg-neutral-400"
         >
           <span

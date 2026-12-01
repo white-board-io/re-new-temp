@@ -927,7 +927,7 @@ function NetworkSection() {
       aria-selected={offset === 0}
       aria-controls="region-states"
       tabIndex={offset === 0 ? 0 : -1}
-      onClick={() => selectRegion(index)}
+      onClick={() => selectRegion(index, { moveFocus: true })}
       onKeyDown={handleTabKeyDown}
       className={`relative whitespace-nowrap text-lg leading-8 transition-colors duration-500 md:text-[28px] ${
         offset === 0

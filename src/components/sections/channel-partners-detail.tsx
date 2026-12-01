@@ -620,7 +620,7 @@ function TrainingBand() {
             id="training-heading"
             className={`${inter} max-w-[534px] text-[34px] font-bold leading-[1.1] md:text-[60px] md:leading-[64px]`}
           >
-            Grow with the right partner.
+            Grow with the <br className="md:hidden" /> right partner.
           </h2>
           <p className="mt-6 max-w-[430px] text-lg leading-7 md:text-[28px] md:leading-10 xl:mt-[47px]">
             Stay ahead with ongoing product, technical and industry training from dedicated experts.
@@ -950,16 +950,7 @@ function NetworkSection() {
   );
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
-      }}
-      className="overflow-hidden pt-20 md:pt-24 xl:pt-[106px]"
-    >
+    <section ref={sectionRef} className="overflow-hidden pt-20 md:pt-24 xl:pt-[106px]">
       <div className={container}>
         <SectionHeading
           title={
@@ -973,67 +964,80 @@ function NetworkSection() {
         />
       </div>
 
-      <Reveal className="mx-auto mt-12 max-w-[1814px] bg-[linear-gradient(90deg,rgba(240,246,243,0)_0%,#f0f6f3_22%,#f0f6f3_78%,rgba(240,246,243,0)_100%)] xl:mt-[77px]">
-        <div
-          id="region-states"
-          role="tabpanel"
-          aria-labelledby={activeTabId}
-          aria-live="polite"
-          className="mx-auto flex min-h-[180px] max-w-[1356px] flex-wrap items-center justify-center px-4 py-10 sm:px-6 xl:min-h-[240px] xl:px-0 xl:py-[63px]"
-        >
-          <Reveal
-            as="ul"
-            stagger
-            delay={150}
-            aria-label={`States in ${regions[active].name}`}
-            className={`${inter} text-center text-lg font-semibold leading-9 text-primary-950 md:text-[30px] md:leading-[57px]`}
+      {/* Hover/focus pause is scoped to the rotating content itself, not the
+          whole section (which also wraps the static heading above) — otherwise
+          a mouse merely resting over the section while reading would pause
+          rotation indefinitely. */}
+      <div
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+      >
+        <Reveal className="mx-auto mt-12 max-w-[1814px] bg-[linear-gradient(90deg,rgba(240,246,243,0)_0%,#f0f6f3_22%,#f0f6f3_78%,rgba(240,246,243,0)_100%)] xl:mt-[77px]">
+          <div
+            id="region-states"
+            role="tabpanel"
+            aria-labelledby={activeTabId}
+            aria-live="polite"
+            className="mx-auto flex min-h-[180px] max-w-[1356px] flex-wrap items-center justify-center px-4 py-10 sm:px-6 xl:min-h-[240px] xl:px-0 xl:py-[63px]"
           >
-            {regions[active].rows.map((row) => (
-              <li key={row[0]} className="flex flex-wrap justify-center gap-x-5 md:gap-x-0">
-                {row.map((state, i) => (
-                  <span key={state} className="whitespace-nowrap">
-                    {i > 0 && (
-                      <>
-                        <span className="sr-only">, </span>
-                        <span aria-hidden className="mx-[46px] hidden font-normal text-primary-700 md:inline">
-                          |
-                        </span>
-                      </>
-                    )}
-                    {state}
-                  </span>
-                ))}
-              </li>
-            ))}
-          </Reveal>
-        </div>
-      </Reveal>
-
-      <div className={`${container} mt-14 xl:mt-[90px]`}>
-        <Reveal
-          stagger
-          role="tablist"
-          aria-label="Regions"
-          className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-6 md:gap-x-[98px]"
-        >
-          <div className="flex justify-end gap-x-6 md:gap-x-[98px]">
-            {slots.filter((s) => s.offset < 0).map((s) => regionButton(s.offset, s.index))}
-          </div>
-          {regionButton(0, active)}
-          <div className="flex justify-start gap-x-6 md:gap-x-[98px]">
-            {slots.filter((s) => s.offset > 0).map((s) => regionButton(s.offset, s.index))}
+            <Reveal
+              as="ul"
+              stagger
+              delay={150}
+              aria-label={`States in ${regions[active].name}`}
+              className={`${inter} text-center text-lg font-semibold leading-9 text-primary-950 md:text-[30px] md:leading-[57px]`}
+            >
+              {regions[active].rows.map((row) => (
+                <li key={row[0]} className="flex flex-wrap justify-center gap-x-5 md:gap-x-0">
+                  {row.map((state, i) => (
+                    <span key={state} className="whitespace-nowrap">
+                      {i > 0 && (
+                        <>
+                          <span className="sr-only">, </span>
+                          <span aria-hidden className="mx-[46px] hidden font-normal text-primary-700 md:inline">
+                            |
+                          </span>
+                        </>
+                      )}
+                      {state}
+                    </span>
+                  ))}
+                </li>
+              ))}
+            </Reveal>
           </div>
         </Reveal>
-        <div className="mt-10 flex justify-center xl:mt-[68px]">
-          <PagerDots
-            variant="tabs"
-            controls="region-states"
-            count={count}
-            active={active}
-            onSelect={selectRegion}
-            label="Region pages"
-            itemLabel={(i) => `Show ${regions[i].name}`}
-          />
+
+        <div className={`${container} mt-14 xl:mt-[90px]`}>
+          <Reveal
+            stagger
+            role="tablist"
+            aria-label="Regions"
+            className="grid grid-cols-[1fr_auto_1fr] items-end gap-x-6 md:gap-x-[98px]"
+          >
+            <div className="flex justify-end gap-x-6 md:gap-x-[98px]">
+              {slots.filter((s) => s.offset < 0).map((s) => regionButton(s.offset, s.index))}
+            </div>
+            {regionButton(0, active)}
+            <div className="flex justify-start gap-x-6 md:gap-x-[98px]">
+              {slots.filter((s) => s.offset > 0).map((s) => regionButton(s.offset, s.index))}
+            </div>
+          </Reveal>
+          <div className="mt-10 flex justify-center xl:mt-[68px]">
+            <PagerDots
+              variant="tabs"
+              controls="region-states"
+              count={count}
+              active={active}
+              onSelect={selectRegion}
+              label="Region pages"
+              itemLabel={(i) => `Show ${regions[i].name}`}
+            />
+          </div>
         </div>
       </div>
     </section>

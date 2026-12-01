@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Check, Mail, Phone, X } from "lucide-react";
 import { CustomDropdown } from "@/components/custom-dropdown";
 import { EnquiryHoneypot } from "@/components/enquiry-honeypot";
-import { REQUIREMENT_TYPES } from "@/lib/enquiry";
+import { PARTNER_TYPES, REQUIREMENT_TYPES } from "@/lib/enquiry";
 import { useEnquiryForm } from "@/lib/use-enquiry-form";
 
 const OPEN_CONTACT_MODAL_EVENT = "renew:open-contact-modal";
@@ -26,6 +26,11 @@ const MODAL_COPY = {
     subtitle: "Share your details, and our team will get back to you.",
     titleClassName: "mt-2 whitespace-nowrap pr-10 text-xl font-bold",
   },
+} as const;
+
+const REQUIREMENT_COPY = {
+  enquire: { label: "Requirement type", options: REQUIREMENT_TYPES },
+  "channel-partner": { label: "I want to become", options: PARTNER_TYPES },
 } as const;
 
 const FOCUSABLE =
@@ -140,7 +145,7 @@ export function ContactModal() {
       openerRef.current = document.activeElement as HTMLElement | null;
       reset();
       setVariant(nextVariant);
-      setRequirement(nextVariant === "channel-partner" ? "Channel Partnership" : "");
+      setRequirement("");
       setIsOpen(true);
     }
 
@@ -355,8 +360,8 @@ export function ContactModal() {
                   name="requirement"
                   value={requirement}
                   onChange={setRequirement}
-                  options={REQUIREMENT_TYPES}
-                  placeholder="Requirement type"
+                  options={REQUIREMENT_COPY[variant].options}
+                  placeholder={REQUIREMENT_COPY[variant].label}
                   required
                   className="contact-modal-dropdown"
                   buttonClassName={`${FIELD_CLASS} relative pr-12 text-left`}
@@ -364,7 +369,8 @@ export function ContactModal() {
                   iconClassName="text-neutral-400"
                 />
                 <label htmlFor={`${uid}-requirement`} className="contact-modal-label">
-                  Requirement type<span className="text-red-500">*</span>
+                  {REQUIREMENT_COPY[variant].label}
+                  <span className="text-red-500">*</span>
                 </label>
                 {fieldErrors.requirement && (
                   <p className="mt-1.5 text-[13px] leading-5 text-red-600">

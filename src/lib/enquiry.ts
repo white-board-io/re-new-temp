@@ -16,6 +16,10 @@ export const REQUIREMENT_TYPES = [
   "Other",
 ];
 
+/** The "I want to become" options offered by the channel-partner modal and
+    the channel-partner page form. */
+export const PARTNER_TYPES = ["Distributor", "System Integrator"];
+
 /* The team's public contact details, as shown beside both forms. They appear in
    the confirmation mail too, so the customer has a way to reach a human without
    waiting for a reply. */
@@ -122,9 +126,12 @@ export function parseEnquiry(input: unknown): {
     errors.email = "That email address looks incorrect.";
   }
 
+  const isPartnerSource = source === "channel-partner-modal" || source === "channel-partner-page";
+  const validRequirementOptions = isPartnerSource ? PARTNER_TYPES : REQUIREMENT_TYPES;
+
   if (!requirement) {
     errors.requirement = "Please pick a requirement type.";
-  } else if (!REQUIREMENT_TYPES.includes(requirement)) {
+  } else if (!validRequirementOptions.includes(requirement)) {
     errors.requirement = "Please pick one of the listed requirement types.";
   }
 

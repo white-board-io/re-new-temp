@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import {
   Award,
   BadgeCheck,
@@ -40,13 +47,16 @@ import {
   type ChannelPartnerVideo,
 } from "@/components/sections/channel-partners";
 import { Ticker } from "@/components/sections/ticker";
-import { REQUIREMENT_TYPES } from "@/lib/enquiry";
+import { PARTNER_TYPES } from "@/lib/enquiry";
 import { useEnquiryForm } from "@/lib/use-enquiry-form";
 
-const HERO_IMAGE = "/images/partner-video-factory.webp";
-const TRAINING_IMAGE = "/images/figma-jaipur-automation.jpg";
+const HERO_VIDEO = "/videos/channel-partners/ReNew-CP-B.mp4";
+const TRAINING_VIDEO = "/videos/channel-partners/Renew-1.mp4.mp4";
 const TESTIMONIALS_IMAGE = "/images/partners-header-bg.webp";
-const DISTRIBUTOR_MEET_IMAGE = "/images/figma-jaipur-cleanroom.jpg";
+const DISTRIBUTOR_MEET_VIDEO = encodeURI(
+  "/videos/channel-partners/Annual Distributor Meet FY202526.mp4",
+);
+const DISTRIBUTOR_MEET_POSTER = "/images/channel-partners/distributor-meet-poster.jpg";
 
 const container = "mx-auto w-full max-w-[1529px] px-4 sm:px-6 xl:px-0";
 const inter = "font-[family-name:var(--font-inter)]";
@@ -203,9 +213,14 @@ function PagerDots({
           aria-controls={isTabs ? controls : undefined}
           aria-label={itemLabel(i)}
           onClick={() => onSelect(i)}
-          className="flex size-5 items-center justify-center rounded-full bg-[#ebebeb] transition hover:bg-neutral-300"
+          className="flex size-5 items-center justify-center rounded-full bg-neutral-300 transition hover:bg-neutral-400"
         >
-          {active === i && <span className="size-2.5 rounded-full bg-neutral-400" />}
+          <span
+            aria-hidden
+            className={`size-2.5 rounded-full bg-neutral-600 transition duration-300 ease-out ${
+              active === i ? "scale-100 opacity-100" : "scale-0 opacity-0"
+            }`}
+          />
         </button>
       ))}
     </div>
@@ -257,9 +272,15 @@ function PartnerHero() {
       id="become-a-partner"
       className="relative scroll-mt-[88px] overflow-hidden bg-primary-700 text-white lg:scroll-mt-[138px]"
     >
-      <Image src={HERO_IMAGE} alt="" fill priority sizes="100vw" className="object-cover" />
-      <div aria-hidden className="absolute inset-0 bg-primary-700/85 mix-blend-multiply" />
-      <div aria-hidden className="absolute inset-0 bg-primary-600/40" />
+      <video
+        src={HERO_VIDEO}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 size-full object-cover"
+      />
+      <div aria-hidden className="absolute inset-0 bg-primary-700/80" />
 
       <div
         className={`${container} relative grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_minmax(0,480px)] lg:items-center xl:h-[776px] xl:grid-cols-[1fr_543px] xl:items-start xl:gap-0 xl:py-0 xl:pr-[70px]`}
@@ -296,10 +317,10 @@ function PartnerHero() {
                 name="requirement"
                 value={requirement}
                 onChange={setRequirement}
-                options={REQUIREMENT_TYPES}
-                placeholder="Requirement type"
+                options={PARTNER_TYPES}
+                placeholder="I want to become"
                 required
-                ariaLabel="Requirement type"
+                ariaLabel="I want to become"
                 buttonClassName="relative w-full rounded-md bg-[linear-gradient(to_left,#ededed_56px,#fff_56px)] px-6 py-4 pr-20 text-left text-lg text-primary-950 focus:outline-none focus:ring-2 focus:ring-primary-400 xl:bg-[linear-gradient(to_left,#ededed_73px,#fff_73px)] xl:px-9 xl:py-[13px] xl:pr-24 xl:text-2xl xl:leading-10"
                 iconClassName="right-4! size-6! text-neutral-900 xl:right-[22px]! xl:size-[30px]!"
                 menuClassName="xl:text-xl"
@@ -310,7 +331,7 @@ function PartnerHero() {
                   htmlFor="partner-requirement"
                   className="pointer-events-none absolute left-6 top-1/2 -translate-y-1/2 text-lg text-[#969696] xl:left-9 xl:text-2xl"
                 >
-                  Requirement type<span className="text-[#f01717]">*</span>
+                  I want to become<span className="text-[#f01717]">*</span>
                 </label>
               )}
               {fieldErrors.requirement && (
@@ -380,7 +401,7 @@ const advantages: Advantage[] = [
     points: [
       "6.4 GW Module Manufacturing Capacity",
       "6.5 GW Cell Capacity",
-      "Upcoming 6.5 GW wafer-ingot plant",
+      "Upcoming 6.5 GW\nwafer-ingot plant",
       "3 State-of-the-art Manufacturing Plants - Jaipur, Dholera & Vizag",
     ],
   },
@@ -419,20 +440,20 @@ function AdvantageSection() {
                 key={title}
                 className="w-[85%] max-w-[454px] shrink-0 snap-start rounded-md bg-primary-700 px-8 pb-10 pt-9 text-white sm:w-[60%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:h-[629px] xl:w-[454px] xl:pl-[49px] xl:pr-[18px] xl:pt-11"
               >
-                <Icon aria-hidden strokeWidth={1.25} className="size-14 xl:size-20" />
+                <Icon aria-hidden strokeWidth={1.25} className="size-10 xl:size-12" />
                 <h3
-                  className={`${inter} mt-8 text-2xl font-bold leading-8 xl:mt-10 xl:whitespace-pre-line xl:text-[30px] xl:leading-9`}
+                  className={`${inter} mt-8 text-2xl font-bold leading-8 xl:mt-10 xl:whitespace-pre-line xl:text-[26px]`}
                 >
                   {title}
                 </h3>
                 {points && (
-                  <ul className="mt-8 list-disc pl-[22px] text-lg leading-7 marker:text-white xl:mt-10 xl:text-2xl xl:leading-9">
+                  <ul className="mt-8 list-disc whitespace-pre-line pl-[22px] text-lg leading-7 marker:text-white xl:mt-10 xl:text-2xl xl:leading-[34px]">
                     {points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
                 )}
-                {body && <p className="mt-8 text-lg leading-7 xl:mt-10 xl:text-2xl xl:leading-9">{body}</p>}
+                {body && <p className="mt-8 text-lg leading-7 xl:mt-10 xl:text-2xl xl:leading-[34px]">{body}</p>}
               </article>
             ))}
           </Reveal>
@@ -530,7 +551,14 @@ function TrainingBand() {
   return (
     <section aria-labelledby="training-heading" className="text-white">
       <div className="relative overflow-hidden xl:h-[635px]">
-        <Image src={TRAINING_IMAGE} alt="" fill sizes="100vw" className="object-cover" />
+        <video
+          src={TRAINING_VIDEO}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 size-full object-cover"
+        />
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,62,14,0.96)_0%,rgba(23,62,14,0.8)_32%,rgba(0,107,56,0.35)_68%,rgba(0,107,56,0.2)_100%)]"
@@ -706,8 +734,18 @@ const regions = [
   { name: "Central", rows: [["Madhya Pradesh", "Chhattisgarh"]] },
 ];
 
+const SWITCH_EASE = "cubic-bezier(0.215, 0.61, 0.355, 1)";
+const ROTATE_MS = 4000;
+
 function NetworkSection() {
   const [active, setActive] = useState(2);
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Where each region label sat on screen when a switch began, and which way
+  // the row turned. Read back after the re-render to animate labels into place.
+  const switchRef = useRef<{ rects: Map<string, DOMRect>; direction: 1 | -1 } | null>(null);
   const count = regions.length;
   const activeTabId = `region-tab-${regions[active].name}`;
   // The active region always sits in the middle slot; neighbours fan out
@@ -731,9 +769,88 @@ function NetworkSection() {
   }, [activeTabId]);
 
   const selectRegion = (index: number, { moveFocus = false } = {}) => {
+    if (index === active) return;
+    const rects = new Map<string, DOMRect>();
+    sectionRef.current?.querySelectorAll<HTMLElement>("[data-region]").forEach((el) => {
+      rects.set(el.dataset.region ?? "", el.getBoundingClientRect());
+    });
+    const steps = (index - active + count) % count;
+    switchRef.current = { rects, direction: steps <= count / 2 ? 1 : -1 };
     setActive(index);
     if (moveFocus) focusActiveTabRef.current = true;
   };
+
+  // FLIP: each label starts where it was and glides to its new slot. A label
+  // that wraps round from one end to the other fades in from the side it
+  // enters on instead of flying across the row. The states then cascade in
+  // from the same direction.
+  useLayoutEffect(() => {
+    const pending = switchRef.current;
+    switchRef.current = null;
+    const section = sectionRef.current;
+    if (!pending || !section) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const { rects, direction } = pending;
+
+    section.querySelectorAll<HTMLElement>("[data-region]").forEach((el) => {
+      el.getAnimations().forEach((animation) => animation.cancel());
+      const next = el.getBoundingClientRect();
+      if (!next.width) return;
+      const prev = rects.get(el.dataset.region ?? "");
+      const dx = prev?.width ? prev.left + prev.width / 2 - (next.left + next.width / 2) : 0;
+      const wraps = !prev?.width || (dx !== 0 && Math.sign(dx) !== direction);
+
+      el.animate(
+        wraps
+          ? [
+              { opacity: 0, transform: `translateX(${direction * 60}px)` },
+              { opacity: 1, transform: "none" },
+            ]
+          : [{ transform: `translateX(${dx}px)` }, { transform: "none" }],
+        { duration: 700, easing: SWITCH_EASE },
+      );
+
+      el.querySelector("[data-pin]")?.animate(
+        [
+          { opacity: 0, transform: "translateY(10px) scale(0.6)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 500, delay: 300, easing: SWITCH_EASE, fill: "backwards" },
+      );
+    });
+
+    section.querySelectorAll<HTMLElement>("#region-states li > span").forEach((state, i) => {
+      state.animate(
+        [
+          { opacity: 0, transform: `translateX(${direction * 36}px)`, filter: "blur(6px)" },
+          { opacity: 1, transform: "none", filter: "blur(0)" },
+        ],
+        { duration: 650, delay: 120 + i * 45, easing: SWITCH_EASE, fill: "backwards" },
+      );
+    });
+  }, [active]);
+
+  // Auto-rotation: only while the section is on screen, and held while the
+  // reader is pointing at it or has keyboard focus inside it. Keyed on
+  // `active`, so a manual switch restarts the countdown.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.3,
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const advance = useEffectEvent(() => selectRegion((active + 1) % count));
+
+  useEffect(() => {
+    if (!inView || hovered || focused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(advance, ROTATE_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, inView, hovered, focused]);
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowRight") {
@@ -749,6 +866,7 @@ function NetworkSection() {
     <button
       key={regions[index].name}
       id={`region-tab-${regions[index].name}`}
+      data-region={regions[index].name}
       type="button"
       role="tab"
       aria-selected={offset === 0}
@@ -756,7 +874,7 @@ function NetworkSection() {
       tabIndex={offset === 0 ? 0 : -1}
       onClick={() => selectRegion(index)}
       onKeyDown={handleTabKeyDown}
-      className={`relative whitespace-nowrap text-lg leading-8 transition md:text-[28px] ${
+      className={`relative whitespace-nowrap text-lg leading-8 transition-colors duration-500 md:text-[28px] ${
         offset === 0
           ? `${inter} font-bold text-primary-700`
           : Math.abs(offset) === 1
@@ -767,6 +885,7 @@ function NetworkSection() {
       {offset === 0 && (
         <MapPin
           aria-hidden
+          data-pin
           strokeWidth={2}
           className="absolute -top-9 left-1/2 size-6 -translate-x-1/2 xl:-top-[45px] xl:size-[30px]"
         />
@@ -776,7 +895,16 @@ function NetworkSection() {
   );
 
   return (
-    <section className="overflow-hidden pt-20 md:pt-24 xl:pt-[106px]">
+    <section
+      ref={sectionRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+      className="overflow-hidden pt-20 md:pt-24 xl:pt-[106px]"
+    >
       <div className={container}>
         <SectionHeading
           title={
@@ -841,7 +969,7 @@ function NetworkSection() {
             {slots.filter((s) => s.offset > 0).map((s) => regionButton(s.offset, s.index))}
           </div>
         </Reveal>
-        <Reveal delay={300} className="mt-10 flex justify-center xl:mt-[68px]">
+        <div className="mt-10 flex justify-center xl:mt-[68px]">
           <PagerDots
             variant="tabs"
             controls="region-states"
@@ -851,7 +979,7 @@ function NetworkSection() {
             label="Region pages"
             itemLabel={(i) => `Show ${regions[i].name}`}
           />
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -935,18 +1063,50 @@ function TestimonialsSection() {
 /* ----------------------------------------- Annual Distributor Meet */
 
 function DistributorMeetSection() {
+  const [playing, setPlaying] = useState(false);
+
   return (
     <section className="pb-20 pt-20 md:pb-28 md:pt-28 xl:pb-[218px] xl:pt-[229px]">
       <div className={container}>
         <SectionHeading title="Annual Distributor Meet FY 25-26" />
-        <Reveal className="relative mt-10 aspect-[1529/735] overflow-hidden rounded-md bg-primary-950 xl:mt-[84px]">
-          <Image
-            src={DISTRIBUTOR_MEET_IMAGE}
-            alt="ReNew channel partners at the Annual Distributor Meet FY 25-26"
-            fill
-            sizes="(min-width: 1280px) 1529px, 100vw"
-            className="object-cover"
-          />
+        {/* Framed to the video minus the green strip burned into its bottom
+            edge (90px of 1008); the video is pinned to the top so the strip
+            stays cropped while it plays. */}
+        <Reveal className="relative mt-10 aspect-[1848/918] overflow-hidden rounded-md bg-primary-950 xl:mt-[84px]">
+          {/* The 39 MB video only mounts once someone asks for it; until then
+              the section is just its poster frame. */}
+          {playing ? (
+            <video
+              src={DISTRIBUTOR_MEET_VIDEO}
+              poster={DISTRIBUTOR_MEET_POSTER}
+              aria-label="Annual Distributor Meet FY 25-26"
+              controls
+              autoPlay
+              playsInline
+              className="absolute inset-0 size-full object-cover object-top"
+            />
+          ) : (
+            <button
+              type="button"
+              aria-label="Play the Annual Distributor Meet FY 25-26 video"
+              onClick={() => setPlaying(true)}
+              className="group absolute inset-0 size-full"
+            >
+              <Image
+                src={DISTRIBUTOR_MEET_POSTER}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 1529px, 100vw"
+                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+              />
+              <span
+                aria-hidden
+                className="absolute left-1/2 top-1/2 flex size-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-400 text-white transition duration-200 group-hover:scale-105 sm:size-24 xl:size-[146px]"
+              >
+                <Play className="ml-1 size-9 fill-white sm:size-11 xl:ml-2 xl:size-16" />
+              </span>
+            </button>
+          )}
         </Reveal>
       </div>
     </section>

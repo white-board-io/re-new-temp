@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { ContactModalTrigger } from "@/components/contact-modal";
@@ -261,13 +262,19 @@ export function ChannelPartners() {
           </div>
         </Reveal>
 
-        <Reveal className="flex flex-wrap justify-center gap-10 pb-24 pt-16 md:pb-[calc(var(--spacing-section)*2)] lg:-mt-2 lg:pt-0">
+        <Reveal className="flex flex-wrap justify-center gap-5 pb-24 pt-16 md:pb-[calc(var(--spacing-section)*2)] lg:-mt-2 lg:pt-0">
           <ContactModalTrigger
             variant="channel-partner"
             className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full border border-primary-950 px-8 py-0 text-base font-bold text-primary-950 transition hover:bg-primary-50 md:py-3 md:text-lg"
           >
             Become a Channel Partner
           </ContactModalTrigger>
+          <Link
+            href="/channel-partners"
+            className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full bg-accent px-8 py-0 text-base font-bold text-white transition hover:bg-primary-400 md:py-3 md:text-lg"
+          >
+            Know More
+          </Link>
         </Reveal>
       </div>
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />

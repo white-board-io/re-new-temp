@@ -490,7 +490,7 @@ function AdvantageSection() {
             {advantages.map(({ title, Icon, points, body }) => (
               <article
                 key={title}
-                className="w-[85%] max-w-[454px] shrink-0 snap-start rounded-md bg-primary-700 px-8 pb-10 pt-9 text-white sm:w-[60%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:h-[629px] xl:w-[454px] xl:pl-[49px] xl:pr-[18px] xl:pt-11"
+                className="w-[85%] max-w-[454px] shrink-0 snap-start rounded-md bg-primary-700 px-8 pb-10 pt-9 text-white sm:w-[60%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[454px] xl:pb-12 xl:pl-[49px] xl:pr-[18px] xl:pt-11"
               >
                 <Icon aria-hidden strokeWidth={1.25} className="size-10 xl:size-12" />
                 <h3
@@ -685,7 +685,7 @@ function DutiesPanel({
   const accent = tone === "green" ? "bg-primary-700" : "bg-primary-400";
 
   return (
-    <Reveal className="relative overflow-hidden rounded-md bg-[linear-gradient(180deg,#f0f6f3_0%,#fafcfb_100%)] px-6 pb-12 pt-12 sm:px-10 xl:px-[79px] xl:pb-[70px] xl:pt-[80px]">
+    <Reveal className="relative overflow-hidden rounded-md bg-[linear-gradient(180deg,#f0f6f3_0%,#ffffff_100%)] px-6 pb-12 pt-12 sm:px-10 xl:px-[79px] xl:pb-[70px] xl:pt-[80px]">
       {/* The full ring, centred on the panel's top edge: the panel clips the
           upper half, so the spin reads as the half-ring in the design drifting. */}
       <span

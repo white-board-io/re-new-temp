@@ -38,6 +38,7 @@ import {
   UserCog,
   type LucideIcon,
 } from "lucide-react";
+import { ContactModalTrigger } from "@/components/contact-modal";
 import { CustomDropdown } from "@/components/custom-dropdown";
 import { EnquiryHoneypot } from "@/components/enquiry-honeypot";
 import { Reveal } from "@/components/reveal";
@@ -627,12 +628,12 @@ function TrainingBand() {
           <p className="mt-6 max-w-[430px] text-lg leading-7 md:text-[28px] md:leading-10 xl:mt-[47px]">
             Stay ahead with ongoing product, technical and industry training from dedicated experts.
           </p>
-          <a
-            href="#become-a-partner"
+          <ContactModalTrigger
+            variant="channel-partner"
             className="mt-8 inline-flex h-12 items-center justify-center rounded-full bg-accent px-8 text-lg text-white transition hover:bg-primary-400 xl:mt-[47px] xl:h-[53px] xl:w-[227px] xl:px-0 xl:text-[22px]"
           >
             Join our Network
-          </a>
+          </ContactModalTrigger>
         </Reveal>
       </div>
       <Ticker items={trainingTopics} label="Partner training topics" />
@@ -794,8 +795,10 @@ const ROTATE_MS = 4000;
 function NetworkSection() {
   const [active, setActive] = useState(2);
   const [inView, setInView] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  // Set while the reader is using the mouse/touch inside the carousel, so the
+  // focus a click gives a tab doesn't count as keyboard focus.
+  const pointerInputRef = useRef(false);
   const sectionRef = useRef<HTMLElement>(null);
   // Where each region label sat on screen when a switch began, and which way
   // the row turned. Read back after the re-render to animate labels into place.
@@ -887,8 +890,9 @@ function NetworkSection() {
   }, [active]);
 
   // Auto-rotation: only while the section is on screen, and held while the
-  // reader is pointing at it or has keyboard focus inside it. Keyed on
-  // `active`, so a manual switch restarts the countdown.
+  // reader has keyboard focus inside it. Pointing at it or clicking a region
+  // doesn't pause it. Keyed on `active`, so a manual switch restarts the
+  // countdown.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -903,11 +907,11 @@ function NetworkSection() {
   const advance = useEffectEvent(() => selectRegion((active + 1) % count));
 
   useEffect(() => {
-    if (!inView || hovered || focused) return;
+    if (!inView || focused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(advance, ROTATE_MS);
     return () => window.clearTimeout(timer);
-  }, [active, inView, hovered, focused]);
+  }, [active, inView, focused]);
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowRight") {
@@ -966,16 +970,24 @@ function NetworkSection() {
         />
       </div>
 
-      {/* Hover/focus pause is scoped to the rotating content itself, not the
-          whole section (which also wraps the static heading above) — otherwise
-          a mouse merely resting over the section while reading would pause
-          rotation indefinitely. */}
+      {/* Only keyboard focus pauses rotation. Mouse/touch use (hovering or
+          clicking a region, which moves focus to its tab) keeps it running. */}
       <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
+        onPointerDown={() => {
+          pointerInputRef.current = true;
+          setFocused(false);
+        }}
+        onKeyDown={() => {
+          pointerInputRef.current = false;
+          setFocused(true);
+        }}
+        onFocus={() => {
+          if (!pointerInputRef.current) setFocused(true);
+        }}
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+          if (event.currentTarget.contains(event.relatedTarget)) return;
+          pointerInputRef.current = false;
+          setFocused(false);
         }}
       >
         <Reveal className="mx-auto mt-12 max-w-[1814px] bg-[linear-gradient(90deg,rgba(240,246,243,0)_0%,#f0f6f3_22%,#f0f6f3_78%,rgba(240,246,243,0)_100%)] xl:mt-[77px]">

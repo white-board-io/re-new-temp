@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { ContactModalTrigger } from "@/components/contact-modal";
 import { Reveal } from "@/components/reveal";
 
-const videos = [
+export const videos = [
   {
     src: "/videos/channel-partners/partners-in-success-p3.webm",
     poster: "/images/channel-partners/CP-1.webp",
@@ -27,7 +28,10 @@ const videos = [
   },
 ];
 
-type ChannelPartnerVideo = (typeof videos)[number];
+export type ChannelPartnerVideo = (typeof videos)[number];
+
+const FOCUSABLE =
+  'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), video[controls], [tabindex]:not([tabindex="-1"])';
 
 type VideoCardProps = {
   video: ChannelPartnerVideo;
@@ -60,18 +64,49 @@ function VideoCard({ video, onOpen }: VideoCardProps) {
   );
 }
 
-function VideoModal({
+export function VideoModal({
   video,
   onClose,
 }: {
   video: ChannelPartnerVideo | null;
   onClose: () => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
     if (!video) return;
 
+    // The element the dialog opened from — Tab/Shift+Tab trap focus inside
+    // the dialog while it's open, and it comes back here when the dialog closes.
+    openerRef.current = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const panel = panelRef.current;
+      if (!panel) return;
+
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+
+      const active = document.activeElement;
+      if (event.shiftKey && active === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -81,6 +116,7 @@ function VideoModal({
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      openerRef.current?.focus();
     };
   }, [onClose, video]);
 
@@ -96,8 +132,12 @@ function VideoModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-6xl overflow-hidden rounded-md bg-primary-950 shadow-[0_30px_90px_rgba(0,0,0,0.45)]">
+      <div
+        ref={panelRef}
+        className="relative w-full max-w-6xl overflow-hidden rounded-md bg-primary-950 shadow-[0_30px_90px_rgba(0,0,0,0.45)]"
+      >
         <button
+          ref={closeButtonRef}
           type="button"
           aria-label="Close video"
           onClick={onClose}
@@ -222,13 +262,19 @@ export function ChannelPartners() {
           </div>
         </Reveal>
 
-        <Reveal className="flex flex-wrap justify-center gap-10 pb-24 pt-16 md:pb-[calc(var(--spacing-section)*2)] lg:-mt-2 lg:pt-0">
+        <Reveal className="flex flex-wrap justify-center gap-5 pb-24 pt-16 md:pb-[calc(var(--spacing-section)*2)] lg:-mt-2 lg:pt-0">
           <ContactModalTrigger
             variant="channel-partner"
             className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full border border-primary-950 px-8 py-0 text-base font-bold text-primary-950 transition hover:bg-primary-50 md:py-3 md:text-lg"
           >
             Become a Channel Partner
           </ContactModalTrigger>
+          <Link
+            href="/channel-partners"
+            className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full bg-accent px-8 py-0 text-base font-bold text-white transition hover:bg-primary-400 md:py-3 md:text-lg"
+          >
+            Know More
+          </Link>
         </Reveal>
       </div>
       <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />

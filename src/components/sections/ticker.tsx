@@ -1,4 +1,4 @@
-const items = [
+const manufacturingHighlights = [
   "3 Manufacturing Plants - Jaipur, Dholera & Vizag",
   "9.3+ GW Dispatched",
   "6.4 Lakh Cells Produced Daily",
@@ -6,7 +6,7 @@ const items = [
   "6 times Bloomberg Tier 1",
 ];
 
-function TickerRun({ hidden = false }: { hidden?: boolean }) {
+function TickerRun({ items, hidden = false }: { items: string[]; hidden?: boolean }) {
   return (
     <ul
       aria-hidden={hidden}
@@ -22,15 +22,21 @@ function TickerRun({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-export function Ticker() {
+export function Ticker({
+  items = manufacturingHighlights,
+  label = "Manufacturing highlights",
+}: {
+  items?: string[];
+  label?: string;
+} = {}) {
   return (
-    <section aria-label="Manufacturing highlights" className="overflow-hidden bg-accent py-4">
+    <section aria-label={label} className="overflow-hidden bg-accent py-4">
       {/* animate-marquee shifts by -50%, so the strip must be two identical
           halves; 3 runs per half keeps each half wider than any viewport so no
           blank gap trails the items. */}
       <div className="flex w-max animate-marquee motion-reduce:animate-none">
         {Array.from({ length: 6 }, (_, i) => (
-          <TickerRun key={i} hidden={i > 0} />
+          <TickerRun key={i} items={items} hidden={i > 0} />
         ))}
       </div>
     </section>

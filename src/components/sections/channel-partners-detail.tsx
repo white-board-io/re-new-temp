@@ -339,9 +339,8 @@ function PartnerHero() {
       >
         <Reveal className="xl:pl-16 xl:pt-[256px]">
           <h1 className="text-[32px] font-bold leading-[1.15] tracking-hero sm:text-[40px] md:text-[52px] md:leading-[64px]">
-            Become an Exclusive <br className="hidden md:inline" />
-            ReNew Distributor <br className="hidden md:inline" />
-            or System Integrator
+            Become a <br className="hidden md:inline" />
+            ReNew Distributor
           </h1>
           <p className="mt-6 max-w-[640px] text-lg leading-7 tracking-hero sm:text-xl md:text-[28px] md:leading-[38px] xl:mt-[29px]">
             Join a growing solar network backed <br className="hidden md:inline" />

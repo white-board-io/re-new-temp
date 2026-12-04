@@ -9,35 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  Award,
-  BadgeCheck,
-  ChevronLeft,
-  ChevronRight,
-  Factory,
-  FileCheck2,
-  FileDiff,
-  Forklift,
-  Handshake,
-  Headphones,
-  Headset,
-  SquareKanban,
-  MapPin,
-  Megaphone,
-  MessageSquareText,
-  Monitor,
-  Network,
-  Package,
-  PackageCheck,
-  PhoneCall,
-  Play,
-  ShoppingCart,
-  SolarPanel,
-  Split,
-  Target,
-  UserCog,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, Play } from "lucide-react";
 import { ContactModalTrigger } from "@/components/contact-modal";
 import { CustomDropdown } from "@/components/custom-dropdown";
 import { EnquiryHoneypot } from "@/components/enquiry-honeypot";
@@ -61,6 +33,20 @@ const DISTRIBUTOR_MEET_POSTER = "/images/channel-partners/distributor-meet-poste
 
 const container = "mx-auto w-full max-w-[1529px] px-4 sm:px-6 xl:px-0";
 const inter = "font-[family-name:var(--font-inter)]";
+
+/* Icons are the Material Symbols exported from the Figma design. They render
+   as masks over `currentColor`, so each section tints them with a text colour. */
+const ICONS = "/images/channel-partners/icons";
+
+function MaskIcon({ src, className = "" }: { src: string; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={`block shrink-0 bg-current ${className}`}
+      style={{ mask: `url(${src}) center / contain no-repeat` }}
+    />
+  );
+}
 
 function SectionHeading({
   title,
@@ -423,7 +409,7 @@ function PartnerHero() {
 
 type Advantage = {
   title: string;
-  Icon: LucideIcon;
+  icon: string;
   points?: string[];
   body?: string;
 };
@@ -431,7 +417,7 @@ type Advantage = {
 const advantages: Advantage[] = [
   {
     title: "Partner with a\ntrusted renewable\nenergy brand",
-    Icon: Handshake,
+    icon: `${ICONS}/handshake.svg`,
     points: [
       "Tier 1 module manufacturers",
       "10+ GW cells and modules dispatched",
@@ -441,7 +427,7 @@ const advantages: Advantage[] = [
   },
   {
     title: "Sell a\nhigh-performance\nproduct portfolio",
-    Icon: SolarPanel,
+    icon: `${ICONS}/solar-power-lg.svg`,
     points: [
       "PM Surya Ghar compliant high-efficiency modules",
       "DCR PERC and TOPCon modules",
@@ -452,7 +438,7 @@ const advantages: Advantage[] = [
   },
   {
     title: "Back your business\nwith manufacturing\nstrength",
-    Icon: Factory,
+    icon: `${ICONS}/factory.svg`,
     points: [
       "6.4 GW Module Manufacturing Capacity",
       "6.5 GW Cell Capacity",
@@ -462,7 +448,7 @@ const advantages: Advantage[] = [
   },
   {
     title: "Round-the-clock\nmarketing &\ntechnical support",
-    Icon: PhoneCall,
+    icon: `${ICONS}/perm-phone-msg.svg`,
     points: [
       "Digital lead generation",
       "Product and sales training",
@@ -490,12 +476,12 @@ function AdvantageSection() {
             stagger
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-6 pr-4 sm:pr-6 xl:gap-10 xl:pr-[196px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {advantages.map(({ title, Icon, points, body }) => (
+            {advantages.map(({ title, icon, points, body }) => (
               <article
                 key={title}
                 className="w-[85%] max-w-[454px] shrink-0 snap-start rounded-md bg-primary-700 px-8 pb-9 pt-9 text-white sm:w-[60%] md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[454px] xl:pb-11 xl:pl-[49px] xl:pr-[18px] xl:pt-11"
               >
-                <Icon aria-hidden strokeWidth={1.25} className="size-10 xl:size-12" />
+                <MaskIcon src={icon} className="size-14 xl:size-20" />
                 <h3
                   className={`${inter} mt-8 text-2xl font-bold leading-8 xl:mt-10 xl:whitespace-pre-line xl:text-[26px]`}
                 >
@@ -529,31 +515,31 @@ function AdvantageSection() {
 
 /* ----------------------------------------- Support from Start to Finish */
 
-const supportPillars: { title: string; body: string; Icon: LucideIcon }[] = [
+const supportPillars: { title: string; body: string; icon: string }[] = [
   {
     title: "Create More\nDemand",
     body: "Drive new opportunities through digital lead generation, roadshows, dealer meets and local-market activations.",
-    Icon: SolarPanel,
+    icon: `${ICONS}/solar-power.svg`,
   },
   {
     title: "Build Local\nVisibility",
     body: "Strengthen your market presence with branding, point-of-sale material, partner communication and local marketing support.",
-    Icon: PackageCheck,
+    icon: `${ICONS}/deployed-code-update.svg`,
   },
   {
     title: "Train Your\nTeam",
     body: "Build product knowledge and sales skills with training and tools that help your team sell with confidence.",
-    Icon: Headphones,
+    icon: `${ICONS}/headphones.svg`,
   },
   {
     title: "Reward\nGrowth",
     body: "Your growth deserves recognition. Take part in partner engagement, loyalty and recognition programmes designed to reward you and your channel partners.",
-    Icon: Split,
+    icon: `${ICONS}/arrow-split.svg`,
   },
   {
     title: "Leverage a\nTrusted Brand",
     body: "Take ReNew’s credibility into every sales conversation and build customer confidence with an established renewable-energy brand.",
-    Icon: Award,
+    icon: `${ICONS}/license.svg`,
   },
 ];
 
@@ -571,9 +557,9 @@ function SupportSection() {
           stagger
           className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:mt-[120px] xl:grid-cols-5 xl:gap-x-[70px]"
         >
-          {supportPillars.map(({ title, body, Icon }) => (
+          {supportPillars.map(({ title, body, icon }) => (
             <li key={title}>
-              <Icon aria-hidden strokeWidth={1.75} className="size-10 text-primary-700 xl:size-12" />
+              <MaskIcon src={icon} className="size-11 text-primary-700 xl:size-12" />
               <h3
                 className={`${inter} mt-6 text-2xl font-bold leading-8 text-primary-700 xl:mt-[41px] xl:whitespace-pre-line xl:text-[26px]`}
               >
@@ -643,34 +629,34 @@ function TrainingBand() {
 
 /* ---------------------------------------- A Partnership Built for Growth */
 
-type Duty = { text: string; Icon: LucideIcon };
+type Duty = { text: string; icon: string };
 
 const distributorDuties: Duty[] = [
-  { text: "Promote ReNew products in\ndefined territory.", Icon: Package },
-  { text: "Develop dealer and\ninstaller network.", Icon: Network },
+  { text: "Promote ReNew products in\ndefined territory.", icon: `${ICONS}/package-2.svg` },
+  { text: "Develop dealer and\ninstaller network.", icon: `${ICONS}/hub.svg` },
   {
     text: "Achieve sales targets and generate revenue\nfrom dealers/system integrators.",
-    Icon: Target,
+    icon: `${ICONS}/target.svg`,
   },
   {
     text: "Maintain adequate working capital and provide\nmarket credit where required.",
-    Icon: BadgeCheck,
+    icon: `${ICONS}/verified.svg`,
   },
-  { text: "Maintain 15 days inventory and\nwarehouse infrastructure.", Icon: Forklift },
-  { text: "Provide customer support and\nwarranty coordination.", Icon: Headset },
-  { text: "Follow GST, pricing and\ncompliance requirements.", Icon: FileCheck2 },
+  { text: "Maintain 15 days inventory and\nwarehouse infrastructure.", icon: `${ICONS}/forklift.svg` },
+  { text: "Provide customer support and\nwarranty coordination.", icon: `${ICONS}/support-agent.svg` },
+  { text: "Follow GST, pricing and\ncompliance requirements.", icon: `${ICONS}/order-approve.svg` },
 ];
 
 const renewDuties: Duty[] = [
-  { text: "Product availability and timely\ndelivery support.", Icon: ShoppingCart },
-  { text: "Product, technical and sales\ntraining programs.", Icon: Monitor },
-  { text: "Digital campaigns, roadshows\nand channel meets.", Icon: Megaphone },
-  { text: "Marketing materials and partner\ncertifications.", Icon: FileDiff },
-  { text: "Technical design guidance and\nescalation support.", Icon: UserCog },
-  { text: "Dedicated relationship manager and\nbusiness reviews.", Icon: MessageSquareText },
+  { text: "Product availability and timely\ndelivery support.", icon: `${ICONS}/remove-shopping-cart.svg` },
+  { text: "Product, technical and sales\ntraining programs.", icon: `${ICONS}/screenshot-monitor.svg` },
+  { text: "Digital campaigns, roadshows\nand channel meets.", icon: `${ICONS}/campaign.svg` },
+  { text: "Marketing materials and partner\ncertifications.", icon: `${ICONS}/difference.svg` },
+  { text: "Technical design guidance and\nescalation support.", icon: `${ICONS}/engineering.svg` },
+  { text: "Dedicated relationship manager and\nbusiness reviews.", icon: `${ICONS}/3p.svg` },
   {
     text: "Sales productivity tools, loyalty program and\ndistributor management systems.",
-    Icon: SquareKanban,
+    icon: `${ICONS}/view-kanban.svg`,
   },
 ];
 
@@ -710,16 +696,14 @@ function DutiesPanel({
       <ul className="relative mt-10 grid gap-y-8 md:grid-cols-2 md:gap-x-10 xl:mt-[61px] xl:grid-cols-[670px_1fr] xl:gap-x-0 xl:gap-y-[66px]">
         {/* Each item watches its own entry, so the list fills in row by row as
             it scrolls up; the right-hand column trails the left by a beat. */}
-        {duties.map(({ text, Icon }, i) => (
+        {duties.map(({ text, icon }, i) => (
           <Reveal
             as="li"
             key={text}
             delay={i % 2 ? 180 : 0}
             className="flex items-center gap-4 xl:gap-5"
           >
-            <span className="flex size-12 shrink-0 items-center justify-center xl:size-[61px]">
-              <Icon aria-hidden strokeWidth={1.25} className="size-9 text-neutral-500 xl:size-11" />
-            </span>
+            <MaskIcon src={icon} className="size-12 text-neutral-500 xl:size-[61px]" />
             <span aria-hidden className={`w-[5px] self-stretch shrink-0 ${accent}`} />
             <span className="text-lg leading-7 text-neutral-500 xl:whitespace-pre-line xl:text-2xl xl:leading-[34px]">
               {text}

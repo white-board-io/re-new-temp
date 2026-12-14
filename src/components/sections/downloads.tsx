@@ -14,8 +14,8 @@ const downloadGroups = [
         href: "/downloads/product-datasheets/m10r-topcon.pdf",
       },
       {
-        label: "M10R PERC (530-560 Wp)",
-        href: "/downloads/product-datasheets/m10r-perc.pdf",
+        label: "M10R PERC (590-615 Wp)",
+        href: "/downloads/product-datasheets/M10 R 156 Bifacial_datasheet_Oct26.pdf",
       },
       // {
       //   label: "M10R PERC (550 W, 144-cell)",

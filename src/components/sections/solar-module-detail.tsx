@@ -102,7 +102,7 @@ const featuresByModule: Record<ModuleId, ModuleFeature[]> = {
     {
       title: "Heavy Snow, Hail and Wind-Load Resistant",
       description:
-        "Enhanced mechanical load up to 5400 Pascals snow load and 2400 Pascals wind load.",
+        "Enhanced mechanical load up to 2400 Pascals of snow load and up to 2400 Pascals of wind load.",
       icon: ThermometerSun,
     },
     {
@@ -197,9 +197,9 @@ const moduleRanges: ModuleRange[] = [
     label: "M10R PERC",
     title: "M10R PERC",
     tagline: "Reliable. Resilient.",
-    range: "530 to 560 Wp",
+    range: "590 to 615 Wp",
     efficiency: "Up to 21.68%",
-    cellType: "Bifacial Mono PERC, 144 half-cut M10 cells",
+    cellType: "Bifacial Mono PERC, 156 half-cut M10 cells",
     bifacialityFactor: "Up to 70%",
     powerWarranty: "30 years",
     productWarranty: "12 years",
@@ -207,12 +207,12 @@ const moduleRanges: ModuleRange[] = [
     annualPowerAttenuation: "0.45%",
     firstYearOutput: 98,
     annualAttenuation: 0.45,
-    dimensions: "2278 × 1134 × 30 mm",
-    weight: "32.5 kg",
+    dimensions: "2465 × 1134 × 30 mm",
+    weight: "35 kg",
     almmApproved: "Yes",
     imageSrc: "/images/products/solar-module/M10R PERC.webp",
     imageAlt: "M10 Mono PERC solar module",
-    datasheetHref: "/downloads/product-datasheets/M10 R 144 Bifacial_datasheet_July26.pdf",
+    datasheetHref: "/downloads/product-datasheets/M10 R 156 Bifacial_datasheet_Oct26.pdf",
   },
 ];
 

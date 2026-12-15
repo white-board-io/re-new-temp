@@ -47,7 +47,7 @@ const products: Product[] = [
       {
         lead: "M10R PERC",
         href: "/products/solar-module#m10r-perc",
-        rest: "Range up to 560Wp | Efficiency up to 21.68%",
+        rest: "Range up to 615Wp | Efficiency up to 21.68%",
       },
     ],
   },

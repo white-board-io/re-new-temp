@@ -1,0 +1,21 @@
+src/components/sections/products.tsx
+  s_b99bb2e0054e1d::t_340470a20bc7dd 50
+src/components/sections/solar-module-detail.tsx
+  s_b99bb2e0054e1d::t_c532dfad168ef4 201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "9ce6a9f44082674364ff06dd4130282e05160270",
+  "prompts": {},
+  "sessions": {
+    "s_b99bb2e0054e1d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "683d05bb-11fa-4588-9482-c989abd8795d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Arun Selva Kumar <arun@joinassembly.com>"
+    }
+  }
+}

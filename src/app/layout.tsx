@@ -3,6 +3,7 @@ import { Inter, Lato } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { ContactModal } from "@/components/contact-modal";
 import { EnquireFab } from "@/components/sections/enquire-fab";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const GA_MEASUREMENT_ID = "G-ETD1TEYXP6";
@@ -20,6 +21,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ReNew Solar — Leading solar panels manufacturer",
   description:
     "ReNew Solar is the manufacturing arm of ReNew, India's leading decarbonisation solutions company. Three world-class facilities in Jaipur, Dholera, and Vizag building the panels powering India's net-zero future.",

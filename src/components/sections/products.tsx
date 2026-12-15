@@ -32,21 +32,21 @@ const products: Product[] = [
     expandedImage: "/images/solarmodule-e.webp",
     position: "object-center",
     alt: "Two ReNew solar modules standing in a grassy valley at sunrise",
-    href: "/products/solar-module",
+    href: "/products/solar-module/g12r-topcon-bifacial",
     features: [
       {
         lead: "G12R TOPCon",
-        href: "/products/solar-module#g12r-topcon-bifacial",
+        href: "/products/solar-module/g12r-topcon-bifacial#module-range",
         rest: "Range up to 640 Wp | Efficiency up to 23.69%",
       },
       {
         lead: "M10R TOPCon",
-        href: "/products/solar-module#m10r-topcon",
+        href: "/products/solar-module/m10r-topcon#module-range",
         rest: "Range up to 610Wp | Efficiency up to 23.61%",
       },
       {
         lead: "M10R PERC",
-        href: "/products/solar-module#m10r-perc",
+        href: "/products/solar-module/m10r-perc#module-range",
         rest: "Range up to 615Wp | Efficiency up to 22%",
       },
     ],

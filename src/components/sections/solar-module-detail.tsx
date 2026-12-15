@@ -198,7 +198,7 @@ const moduleRanges: ModuleRange[] = [
     title: "M10R PERC",
     tagline: "Reliable. Resilient.",
     range: "590 to 615 Wp",
-    efficiency: "Up to 21.68%",
+    efficiency: "Up to 22%",
     cellType: "Bifacial Mono PERC, 156 half-cut M10 cells",
     bifacialityFactor: "Up to 70%",
     powerWarranty: "30 years",

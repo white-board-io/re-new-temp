@@ -9,7 +9,7 @@ import { Reveal } from "@/components/reveal";
 const plants = [
   {
     title: ["Jaipur,", "Rajasthan"],
-    href: "/manufacturing#jaipur",
+    href: "/manufacturing/jaipur#plants",
     image: { src: "/images/Jaipur.webp", width: 648, height: 554 },
     imageClassName: "max-w-[480px]",
     alt: "Aerial view of the Jaipur, Rajasthan plant within the outline of Rajasthan state",
@@ -22,7 +22,7 @@ const plants = [
   },
   {
     title: ["Dholera,", "Gujarat"],
-    href: "/manufacturing#dholera",
+    href: "/manufacturing/dholera#plants",
     image: { src: "/images/_Dholera.webp", width: 478, height: 688 },
     imageClassName: "max-w-[332px]",
     detailContainerClassName: "inset-x-6 xl:inset-x-10",
@@ -37,7 +37,7 @@ const plants = [
   },
   {
     title: ["Visakhapatnam,", "Andhra Pradesh"],
-    href: "/manufacturing#vizag",
+    href: "/manufacturing/vizag#plants",
     image: { src: "/images/Visakhapatnam.webp", width: 710, height: 542 },
     imageClassName: "max-w-[500px]",
     alt: "Aerial view of the Visakhapatnam, Andhra Pradesh plant within the outline of Andhra Pradesh state",
@@ -82,7 +82,7 @@ export function Manufacturing() {
               Built to last.
             </h2>
             <Link
-              href="/manufacturing"
+              href="/manufacturing/jaipur"
               className="mt-8 hidden min-w-36 items-center justify-center rounded-full bg-accent px-8 py-3 text-base font-bold text-white transition-colors hover:bg-primary-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:inline-flex"
             >
               Know More
@@ -221,7 +221,7 @@ export function Manufacturing() {
 
         <Reveal className="mb-8 mt-4 flex justify-center md:hidden">
           <Link
-            href="/manufacturing"
+            href="/manufacturing/jaipur"
             className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full bg-accent px-8 py-0 text-base font-bold text-white hover:bg-primary-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Know More

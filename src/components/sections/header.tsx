@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
     label: "Products",
     href: "#products",
     children: [
-      { label: "Solar Modules", href: "/products/solar-module" },
+      { label: "Solar Modules", href: "/products/solar-module/g12r-topcon-bifacial" },
       { label: "Solar Cells", href: "/products/solar-cell" },
     ],
   },
@@ -26,9 +26,9 @@ const navItems: NavItem[] = [
     label: "Manufacturing",
     href: "#manufacturing",
     children: [
-      { label: "Jaipur, Rajasthan", href: "/manufacturing#jaipur" },
-      { label: "Dholera, Gujarat", href: "/manufacturing#dholera" },
-      { label: "Visakhapatnam, Andhra Pradesh", href: "/manufacturing#vizag" },
+      { label: "Jaipur, Rajasthan", href: "/manufacturing/jaipur#plants" },
+      { label: "Dholera, Gujarat", href: "/manufacturing/dholera#plants" },
+      { label: "Visakhapatnam, Andhra Pradesh", href: "/manufacturing/vizag#plants" },
     ],
   },
   { label: "Channel Partners", href: "/channel-partners" },

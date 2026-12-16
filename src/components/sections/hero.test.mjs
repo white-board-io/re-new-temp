@@ -23,7 +23,7 @@ test("renders the campaign video and copy as the second of four hero slides", ()
   expect(markup).toContain("/images/renew-solar-hindi-poster.png");
   expect(markup).not.toContain("/images/banner2.svg");
 
-  const firstVideo = markup.match(/<video[^>]*ReNew Banner1\.webm[^>]*>/)?.[0];
+  const firstVideo = markup.match(/<video[^>]*renew-banner-1\.webm[^>]*>/)?.[0];
   expect(firstVideo).toBeDefined();
   expect(firstVideo).not.toContain("loop");
 });

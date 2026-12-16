@@ -270,7 +270,7 @@ export function Hero() {
       <div className={slideClass(0)} aria-hidden={activeSlide !== 0}>
         <video
           ref={firstVideoRef}
-          src="/videos/ReNew Banner1.webm"
+          src="/videos/renew-banner-1.webm"
           autoPlay
           muted
           playsInline
@@ -357,7 +357,7 @@ export function Hero() {
       {/* Slide 3 — the company behind India's clean energy transition */}
       <div className={slideClass(2)} aria-hidden={activeSlide !== 2}>
         <video
-          src="/videos/ReNew banner2.webm"
+          src="/videos/renew-banner-2.webm"
           autoPlay
           muted
           loop

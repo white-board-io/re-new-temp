@@ -67,6 +67,7 @@ export function Blogs() {
                     className="inline-flex min-h-10 min-w-[168px] items-center justify-center rounded-full border-2 border-primary-700 px-8 py-0 text-base font-bold text-primary-700 transition-colors hover:bg-primary-700 hover:text-white md:py-2.5"
                   >
                     Read more
+                    <span className="sr-only">: {post.title}</span>
                   </a>
                 </div>
               </div>

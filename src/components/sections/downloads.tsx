@@ -15,7 +15,7 @@ const downloadGroups = [
       },
       {
         label: "M10R PERC (590-615 Wp)",
-        href: "/downloads/product-datasheets/M10 R 156 Bifacial_datasheet_Oct26.pdf",
+        href: "/downloads/product-datasheets/m10r-perc-bifacial-156-cell.pdf",
       },
       // {
       //   label: "M10R PERC (550 W, 144-cell)",

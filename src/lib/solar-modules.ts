@@ -144,7 +144,7 @@ export const moduleRanges: ModuleRange[] = [
     },
     imageSrc: "/images/products/solar-module/g12r-topcon.webp",
     imageAlt: "G12R TOPCon 132 cell solar module",
-    datasheetHref: "/downloads/product-datasheets/G12R TOPCon DCR_132_Oct26.pdf",
+    datasheetHref: "/downloads/product-datasheets/g12r-topcon-dcr-132-cell.pdf",
   },
   {
     id: "m10r-topcon",
@@ -185,9 +185,9 @@ export const moduleRanges: ModuleRange[] = [
     dimensions: "2465 × 1134 × 30 mm",
     weight: "35 kg",
     almmApproved: "Yes",
-    imageSrc: "/images/products/solar-module/M10R PERC.webp",
+    imageSrc: "/images/products/solar-module/m10r-perc.webp",
     imageAlt: "M10 Mono PERC solar module",
-    datasheetHref: "/downloads/product-datasheets/M10 R 156 Bifacial_datasheet_Oct26.pdf",
+    datasheetHref: "/downloads/product-datasheets/m10r-perc-bifacial-156-cell.pdf",
   },
 ];
 

@@ -82,6 +82,10 @@ const downloadGroups = [
         href: "/downloads/certificates/bis-certificate-dholera.pdf",
       },
       {
+        label: "BIS Certificate - Dholera (156-cell PERC)",
+        href: "/downloads/certificates/bis-certificate-dholera-156-cell-perc.pdf",
+      },
+      {
         label: "Certificate of Accreditation",
         href: "/downloads/certificates/certificate-of-accreditation.pdf",
       },

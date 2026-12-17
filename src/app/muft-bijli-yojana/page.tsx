@@ -10,13 +10,6 @@ export const metadata: Metadata = {
   title: "PM Surya Ghar Solar Panels | Rooftop Solar Solutions by ReNew",
   description:
     "Choose ReNew Solar Panels for PM Surya Ghar Muft Bijli Yojana and maximize rooftop solar savings with reliable, high-efficiency panels.",
-  keywords: [
-    "PM Surya Ghar solar panels",
-    "Muft Bijli Yojana solar panels",
-    "rooftop solar subsidy",
-    "residential solar panels",
-    "home solar system",
-  ],
 };
 
 export default function MuftBijliYojanaPage() {

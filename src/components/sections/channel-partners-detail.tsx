@@ -27,7 +27,7 @@ const HERO_VIDEO = "/videos/channel-partners/ReNew-CP-B.mp4";
 const TRAINING_VIDEO = "/videos/channel-partners/Renew-1.mp4.mp4";
 const TESTIMONIALS_IMAGE = "/images/partners-header-bg.webp";
 const DISTRIBUTOR_MEET_VIDEO = encodeURI(
-  "/videos/channel-partners/Annual Distributor Meet FY202526.mp4",
+  "/videos/channel-partners/annual-distributor-meet-fy2025-26.mp4",
 );
 const DISTRIBUTOR_MEET_POSTER = "/images/channel-partners/distributor-meet-poster.jpg";
 

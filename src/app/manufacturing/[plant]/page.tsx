@@ -27,13 +27,6 @@ export async function generateMetadata({
   return {
     title,
     description,
-    keywords: [
-      `solar manufacturing ${plant.id}`,
-      "solar manufacturing india",
-      "solar panel factory india",
-      "solar module manufacturing plant",
-      "made in india solar panels",
-    ],
     alternates: { canonical: plantHref(plant.id) },
     openGraph: { title, description, url: plantHref(plant.id) },
   };

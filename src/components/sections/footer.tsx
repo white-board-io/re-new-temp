@@ -27,10 +27,10 @@ function YouTubeLogo({ className }: IconProps) {
 
 const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/renew-solar-panels/", Icon: LinkedInLogo },
-  { label: "Instagram", href: "https://www.instagram.com/renewsolarpanels?igsh=cW0zNDRmbW9kemp3", Icon: InstagramLogo },
+  { label: "Instagram", href: "https://www.instagram.com/renewsolarpanels/", Icon: InstagramLogo },
   { label: "Facebook", href: "https://www.facebook.com/61591585425865/", Icon: FacebookLogo },
   { label: "X", href: "https://x.com/ReNew_Power", Icon: XLogo },
-  { label: "YouTube", href: "https://youtube.com/@renewsolarpanels?si=6_wf2xVRPulDcb6C", Icon: YouTubeLogo },
+  { label: "YouTube", href: "https://www.youtube.com/@renewsolarpanels", Icon: YouTubeLogo },
 ];
 
 const mainLink = "text-lg font-semibold leading-8 hover:text-primary-300 xl:text-xl";
@@ -88,7 +88,7 @@ export function Footer({ sectionPrefix = "" }: { sectionPrefix?: string } = {}) 
               <Link href="/channel-partners" className={mainLink}>Channel Partners</Link>
               <div className="mt-7 xl:mt-[47px]">
                 <h3 className="text-lg font-semibold leading-8 xl:text-xl">Corporate</h3>
-                <a href="/downloads/corporate-brochure/Brochure 2026 - 6pager - 10Nov_vertical layout.pdf" download className={`mt-4 block xl:mt-[27px] ${smallLink}`}>Corporate Brochure</a>
+                <a href="/downloads/corporate-brochure/corporate-brochure-2026.pdf" download className={`mt-4 block xl:mt-[27px] ${smallLink}`}>Corporate Brochure</a>
               </div>
             </div>
           </nav>

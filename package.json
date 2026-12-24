@@ -32,6 +32,9 @@
     "tailwindcss": "^4",
     "typescript": "^5"
   },
+  "overrides": {
+    "domutils": "^4.1.0"
+  },
   "ignoreScripts": [
     "sharp",
     "unrs-resolver"
